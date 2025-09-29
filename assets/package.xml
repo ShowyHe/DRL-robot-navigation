@@ -1,0 +1,8 @@
+<package format="2">
+  <name>multi_robot_scenario</name>
+  <version>0.0.1</version>
+  <description>multi robot gazebo world</description>
+  <maintainer email="xiaoyi@example.com">xiaoyi</maintainer>
+  <license>MIT</license>
+</package>
+

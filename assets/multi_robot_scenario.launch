@@ -1,0 +1,26 @@
+<launch>
+  <!-- 分离两个开关 -->
+  <arg name="gazebo_gui" default="true"/>    <!-- 默认开 Gazebo 界面 -->
+  <arg name="rviz"       default="false"/>   <!-- 默认关 RViz -->
+
+  <!-- 禁用在线模型库，强制用本地模型 -->
+  <env name="GAZEBO_MODEL_DATABASE_URI" value=""/>
+
+  <!-- 启动 Gazebo 世界 -->
+  <include file="$(find multi_robot_scenario)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find multi_robot_scenario)/launch/TD3.world"/>
+    <arg name="gui"        value="$(arg gazebo_gui)"/>
+    <arg name="headless"   value="false"/>   <!-- 关闭 headless，保证 GUI 渲染 -->
+  </include>
+
+  <!-- Robot with diff drive -->
+  <include file="$(find multi_robot_scenario)/launch/pioneer3dx.gazebo.launch">
+    <arg name="robot_name"     value="r1" />
+    <arg name="robot_position" value="-x 0.0 -y 0.0 -z 0.01 -R 0 -P 0 -Y +0.0" />
+  </include>
+
+  <!-- RVIZ：独立于 Gazebo GUI 的开关 -->
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find multi_robot_scenario)/launch/pioneer3dx.rviz" />
+</launch>
+
